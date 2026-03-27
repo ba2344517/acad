@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>렉타니아 국립 아카데미 - 공식 시나리오</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['"Noto Sans KR"', 'sans-serif'], serif: ['"Nanum Myeongjo"', 'serif'], },
+                    colors: { brand: { 900: '#0f172a', 800: '#1e293b', accent: '#6366f1', glow: '#818cf8' } }
+                }
+            }
+        }
+    </script>
+    <style>
+        html { scroll-behavior: smooth; }
+        body { background-color: #0f172a; color: #f8fafc; overflow-x: hidden; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .tab-btn.active { border-bottom: 2px solid #818cf8; color: #818cf8; font-weight: 700; }
+        
+        /* [인물 필터 활성화 색상] */
+        .btn-all.active { background-color: #6366f1 !important; color: white !important; border-color: #6366f1 !important; }
+        .btn-prof.active { background-color: #16a34a !important; color: white !important; border-color: #16a34a !important; }
+        .btn-student.active { background-color: #eab308 !important; color: white !important; border-color: #eab308 !important; }
+        .btn-villain.active { background-color: #dc2626 !important; color: white !important; border-color: #dc2626 !important; }
+
+        /* [이능 폰트 네온 효과] */
+        .glow-ability { color: #FFD700; text-shadow: 0 0 5px rgba(255, 215, 0, 0.8), 0 0 10px rgba(255, 215, 0, 0.5); font-weight: 900; }
+        
+        /* [애니메이션] 등장 효과 */
+        .animate-fade-in { animation: fadeIn 0.4s ease-in-out forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* [타이틀 & 서브문구 애니메이션] */
+        .subtitle-block { opacity: 0; animation: subtitleFadeIn 1s ease-in forwards; animation-delay: 0.5s; }
+
+        /* [서브 문구] 보라색 네온 */
+        .neon-purple { color: #ffffff; text-shadow: 0 0 7px #a855f7, 0 0 15px #a855f7, 0 0 25px #a855f7; }
+
+        @keyframes subtitleFadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="font-sans antialiased pb-24 text-slate-200">
+
+    <header class="relative w-full h-[50vh] md:h-[60vh] flex items-center justify-center overflow-hidden border-b border-gray-800">
+        <img src="https://placehold.co/1920x1080/1e293b/6366f1?text=Rectania" alt="" class="absolute inset-0 w-full h-full object-cover opacity-40">
+        
+        <div class="relative z-10 text-center px-4 flex flex-col items-center space-y-6 mt-4">
+            <img src="https://gagya.uk/ADM/제목.png" alt="남존여비 아카데미의 돌연변이" class="w-full h-auto max-w-[40rem] md:max-w-[50rem] object-contain drop-shadow-2xl animate-fade-in">
+            
+            <p class="subtitle-block text-lg md:text-2xl font-bold neon-purple leading-relaxed">
+                남성만이 이능을 가진 세상, <br class="md:hidden"> 당신은 돌연변이다.
+            </p>
+        </div>
+        <div class="absolute bottom-0 left-0 w-full h-24 bg-gradient-to-t from-brand-900 to-transparent"></div>
+    </header>
+
+    <nav class="sticky top-0 z-50 bg-brand-900/90 backdrop-blur-md border-b border-gray-800">
+        <div class="max-w-6xl mx-auto flex justify-center space-x-1 md:space-x-8 px-2 text-center">
+            <button onclick="switchTab('world')" class="tab-btn active px-4 py-4 text-sm md:text-base text-gray-400 hover:text-white transition-colors">세계관</button>
+            <button onclick="switchTab('character')" class="tab-btn px-4 py-4 text-sm md:text-base text-gray-400 hover:text-white transition-colors">인물</button>
+            <button onclick="switchTab('location')" class="tab-btn px-4 py-4 text-sm md:text-base text-gray-400 hover:text-white transition-colors">장소</button>
+        </div>
+    </nav>
+
+    <main class="max-w-6xl mx-auto px-4 py-10 md:py-16">
+        
+        <section id="world" class="block animate-fade-in space-y-16">
+            <article class="relative group scroll-mt-24">
+                <h3 class="text-2xl font-bold text-white mb-8 border-l-4 border-brand-accent pl-4">이능력자 등급</h3>
+                <div class="flex items-center">
+                    <button onclick="slide('rank-container', -1)" class="absolute left-[-15px] top-1/2 z-10 bg-brand-900/90 p-3 rounded-full border border-gray-700 text-gray-400 opacity-0 group-hover:opacity-100 hover:text-white transition transform -translate-y-1/2 shadow-xl">&lsaquo;</button>
+                    <div id="rank-container" class="flex overflow-x-auto space-x-6 pb-6 snap-x snap-mandatory hide-scrollbar w-full scroll-smooth">
+                        <div class="shrink-0 w-[85vw] md:w-[22rem] snap-center bg-brand-800 p-8 rounded-xl flex items-stretch border border-gray-700 shadow-2xl">
+                            <div class="flex flex-col items-center justify-center w-1/3 border-r border-gray-600 pr-6"><span class="text-7xl font-black text-[#FFD700]">S</span></div>
+                            <div class="w-2/3 pl-6 flex flex-col justify-center">
+                                <ul class="text-xs text-gray-300 space-y-2 mb-4"><li>- 매우 희귀한 등급</li><li>- 단신으로 사회 전복 및 복구 불가한 피해 가능</li></ul>
+                                <p class="text-[10px] text-[#FFD700] font-bold border-t border-gray-600 pt-3">체스터, 노아, 빅터, 아드리안</p>
+                            </div>
+                        </div>
+                        <div class="shrink-0 w-[85vw] md:w-[22rem] snap-center bg-brand-800 p-8 rounded-xl flex items-stretch border border-gray-700 shadow-2xl">
+                            <div class="flex flex-col items-center justify-center w-1/3 border-r border-gray-600 pr-6"><span class="text-7xl font-black text-[#EF4444]">A</span></div>
+                            <div class="w-2/3 pl-6 flex flex-col justify-center">
+                                <ul class="text-xs text-gray-300 space-y-2 mb-4"><li>- 희귀한 등급</li><li>- 도시 단위 피해 가능</li></ul>
+                                <p class="text-[10px] text-[#EF4444] font-bold border-t border-gray-600 pt-3">리히트, 데런, 앨리엇, 제이스, 바르가스</p>
+                            </div>
+                        </div>
+                        <div class="shrink-0 w-[85vw] md:w-[22rem] snap-center bg-brand-800 p-8 rounded-xl flex items-stretch border border-gray-700 shadow-2xl">
+                            <div class="flex flex-col items-center justify-center w-1/3 border-r border-gray-600 pr-6"><span class="text-7xl font-black text-[#3B82F6]">B</span></div>
+                            <div class="w-2/3 pl-6 flex flex-col justify-center">
+                                <ul class="text-xs text-gray-300 space-y-2 mb-4"><li>- 조금 희귀한 등급</li><li>- 불특정 다수 상대로 압도적 우위</li></ul>
+                                <p class="text-[10px] text-[#3B82F6] font-bold border-t border-gray-600 pt-3">시온, 레온, 휴고</p>
+                            </div>
+                        </div>
+                        <div class="shrink-0 w-[85vw] md:w-[22rem] snap-center bg-brand-800 p-8 rounded-xl flex items-stretch border border-gray-700 shadow-2xl">
+                            <div class="flex flex-col items-center justify-center w-1/3 border-r border-gray-600 pr-6"><span class="text-7xl font-black text-[#3B82F6]">C</span></div>
+                            <div class="w-2/3 pl-6 flex flex-col justify-center">
+                                <ul class="text-xs text-gray-300 space-y-2 mb-4"><li>- 조금 희귀한 등급</li><li>- 불특정 다수 상대로 압도적 우위</li></ul>
+                                <p class="text-[10px] text-[#3B82F6] font-bold border-t border-gray-600 pt-3">중급 이능력자</p>
+                            </div>
+                        </div>
+                        <div class="shrink-0 w-[85vw] md:w-[22rem] snap-center bg-brand-800 p-8 rounded-xl flex items-stretch border border-gray-700 shadow-2xl">
+                            <div class="flex flex-col items-center justify-center w-1/3 border-r border-gray-600 pr-6"><span class="text-7xl font-black text-[#1E3A8A]">D</span></div>
+                            <div class="w-2/3 pl-6 flex flex-col justify-center">
+                                <ul class="text-xs text-gray-300 space-y-2 mb-4"><li>- 평범한 이능 등급</li><li>- 일반인보다는 뛰어남</li></ul>
+                                <p class="text-[10px] text-[#1E3A8A] font-bold border-t border-gray-600 pt-3">하위 능력자</p>
+                            </div>
+                        </div>
+                        <div class="shrink-0 w-[85vw] md:w-[22rem] snap-center bg-brand-800 p-8 rounded-xl flex items-stretch border border-gray-700 shadow-2xl">
+                            <div class="flex flex-col items-center justify-center w-1/3 border-r border-gray-600 pr-6"><span class="text-7xl font-black text-[#1E3A8A]">E</span></div>
+                            <div class="w-2/3 pl-6 flex flex-col justify-center">
+                                <ul class="text-xs text-gray-300 space-y-2 mb-4"><li>- 평범한 이능 등급</li><li>- 일반인보다는 뛰어남</li></ul>
+                                <p class="text-[10px] text-[#1E3A8A] font-bold border-t border-gray-600 pt-3">최하위 능력자</p>
+                            </div>
+                        </div>
+                        <div class="shrink-0 w-[85vw] md:w-[22rem] snap-center bg-brand-800 p-8 rounded-xl flex items-stretch border border-gray-700 shadow-2xl text-[#8B4513]">
+                            <div class="flex flex-col items-center justify-center w-1/3 border-r border-gray-600 pr-6"><span class="text-7xl font-black">F</span></div>
+                            <div class="w-2/3 pl-6 flex flex-col justify-center">
+                                <ul class="text-xs text-gray-300 space-y-2 mb-4"><li>- 의미 없는 수준</li><li>- 일반인과 동급</li></ul>
+                                <p class="text-[10px] font-bold border-t border-gray-600 pt-3">무능에 가까움</p>
+                            </div>
+                        </div>
+                    </div>
+                    <button onclick="slide('rank-container', 1)" class="absolute right-[-15px] top-1/2 z-10 bg-brand-900/90 p-3 rounded-full border border-gray-700 text-gray-400 opacity-0 group-hover:opacity-100 hover:text-white transition transform -translate-y-1/2 shadow-xl">&rsaquo;</button>
+                </div>
+            </article>
+
+            <article class="relative group scroll-mt-24">
+                <h3 class="text-2xl font-bold text-white mb-8 border-l-4 border-brand-accent pl-4">이능 계열</h3>
+                <div class="flex items-center">
+                    <button onclick="slide('type-container', -1)" class="absolute left-[-15px] top-1/2 z-10 bg-brand-900/90 p-3 rounded-full border border-gray-700 text-gray-400 opacity-0 group-hover:opacity-100 hover:text-white transition transform -translate-y-1/2 shadow-xl">&lsaquo;</button>
+                    <div id="type-container" class="flex overflow-x-auto space-x-6 pb-6 snap-x snap-mandatory hide-scrollbar w-full scroll-smooth">
+                        <div class="shrink-0 w-[85vw] md:w-[28rem] snap-center bg-brand-800 p-6 rounded-xl flex items-center border border-gray-700 shadow-xl">
+                            <img src="https://gagya.uk/ADM/아이콘/강화계.png" class="w-24 h-24 md:w-36 md:h-36 aspect-square rounded-xl object-cover border border-gray-700 shadow-inner">
+                            <div class="pl-6 flex-1"><h4 class="font-bold text-white text-xl mb-2">강화계</h4><p class="text-sm text-gray-400">신체 변형 및 강화 관련. 가장 흔한 이능.</p></div>
+                        </div>
+                        <div class="shrink-0 w-[85vw] md:w-[28rem] snap-center bg-brand-800 p-6 rounded-xl flex items-center border border-gray-700 shadow-xl">
+                            <img src="https://gagya.uk/ADM/아이콘/소환계.png" class="w-24 h-24 md:w-36 md:h-36 aspect-square rounded-xl object-cover border border-gray-700 shadow-inner">
+                            <div class="pl-6 flex-1"><h4 class="font-bold text-white text-xl mb-2">소환계</h4><p class="text-sm text-gray-400">물건, 생물들을 소환하거나 조종.</p></div>
+                        </div>
+                        <div class="shrink-0 w-[85vw] md:w-[28rem] snap-center bg-brand-800 p-6 rounded-xl flex items-center border border-gray-700 shadow-xl">
+                            <img src="https://gagya.uk/ADM/아이콘/원소계.png" class="w-24 h-24 md:w-36 md:h-36 aspect-square rounded-xl object-cover border border-gray-700 shadow-inner">
+                            <div class="pl-6 flex-1"><h4 class="font-bold text-white text-xl mb-2">원소계</h4><p class="text-sm text-gray-400">자연계 요소 생성/조종. 단순한 만큼 응용력이 중요.</p></div>
+                        </div>
+                        <div class="shrink-0 w-[85vw] md:w-[28rem] snap-center bg-brand-800 p-6 rounded-xl flex items-center border border-gray-700 shadow-xl">
+                            <img src="https://gagya.uk/ADM/아이콘/조작계.png" class="w-24 h-24 md:w-36 md:h-36 aspect-square rounded-xl object-cover border border-gray-700 shadow-inner">
+                            <div class="pl-6 flex-1"><h4 class="font-bold text-white text-xl mb-2">조작계</h4><p class="text-sm text-gray-400">물리현상, 인물상태 등을 조작.</p></div>
+                        </div>
+                        <div class="shrink-0 w-[85vw] md:w-[28rem] snap-center bg-brand-800 p-6 rounded-xl flex items-center border border-gray-700 shadow-xl">
+                            <img src="https://gagya.uk/ADM/아이콘/초월계.png" class="w-24 h-24 md:w-36 md:h-36 aspect-square rounded-xl object-cover border border-gray-700 shadow-inner">
+                            <div class="pl-6 flex-1"><h4 class="font-bold text-white text-xl mb-2">초월계</h4><p class="text-sm text-gray-400">다른 계열로 명확히 구분되지 않는 상식 밖의 기타 이능. 매우 희귀.</p></div>
+                        </div>
+                    </div>
+                    <button onclick="slide('type-container', 1)" class="absolute right-[-15px] top-1/2 z-10 bg-brand-900/90 p-3 rounded-full border border-gray-700 text-gray-400 opacity-0 group-hover:opacity-100 hover:text-white transition transform -translate-y-1/2 shadow-xl">&rsaquo;</button>
+                </div>
+            </article>
+
+            <div class="space-y-12">
+                <article class="bg-brand-800/50 p-8 rounded-xl border-l-8 border-green-500 shadow-xl">
+                    <h3 class="text-2xl font-black text-green-400 mb-2 uppercase">사회 구조</h3>
+                    <p class="text-green-300 text-lg md:text-xl font-bold mb-6 italic">"이능의 유무가 인간의 가치이자 계급이 되는 세상."</p>
+                    <ul class="list-disc pl-5 space-y-3 text-gray-300">
+                        <li>이능 유무(有無)에 따른 차별이 존재하며, 이능이 없는 자를 '무능'이라고 멸칭하기도 함.</li>
+                        <li>특히, 남성에게만 발현되는 이능 특성상 여성 차별이 심각한 남존여비 가치관이 지배적.</li>
+                        <li>여성은 약자이자 하급 계층으로 취급됨.</li>
+                    </ul>
+                </article>
+                <article class="bg-brand-800/50 p-8 rounded-xl border-l-8 border-purple-500 shadow-xl">
+                    <div class="flex items-center mb-4"><img src="https://gagya.uk/ADM/아이콘/아카데미.png" class="w-10 h-10 object-cover rounded border border-gray-600"><span class="text-gray-600 mx-4 font-black text-2xl">|</span><h3 class="text-2xl font-black text-purple-400 uppercase">렉타니아 국립 아카데미</h3></div>
+                    <ul class="list-disc pl-5 space-y-3 text-gray-300">
+                        <li>E급 이상의, 20~22세 이능력자 필수 입학 시설.</li>
+                        <li>전원 기숙사제 및 교복 없이 자율 복장 운영</li>
+                        <li>이능학, 사회학, 괴수학, 전투실습 등 전문 인재 육성.</li>
+                        <li>사실상 남학교였으나...</li>
+                    </ul>
+                </article>
+                <article class="bg-brand-800/50 p-8 rounded-xl border-l-8 border-cyan-400 shadow-xl">
+                    <div class="flex items-center mb-4"><img src="https://gagya.uk/ADM/아이콘/해방단.png" class="w-10 h-10 object-cover rounded border border-gray-600"><span class="text-gray-600 mx-4 font-black text-2xl">|</span><h3 class="text-2xl font-black text-cyan-400 uppercase">해방단</h3></div>
+                    <ul class="list-disc pl-5 space-y-3 text-gray-300">
+                        <li>이능력자 전용 세상을 목표로 하는 1순위 위험 집단.</li>
+                        <li>일반인은 열등품으로 간주.</li>
+                        <li>잠재력이 큰 아카데미 학생들을 지속적으로 표적 삼음.</li>
+                    </ul>
+                </article>
+                <article class="bg-brand-800/50 p-8 rounded-xl border-l-8 border-red-600 shadow-xl">
+                    <div class="flex items-center mb-4"><img src="https://gagya.uk/ADM/아이콘/파이트클럽.png" class="w-10 h-10 object-cover rounded border border-gray-600"><span class="text-gray-600 mx-4 font-black text-2xl">|</span><h3 class="text-2xl font-black text-red-500 uppercase">지하 파이트 클럽</h3></div>
+                    <ul class="list-disc pl-5 space-y-3 text-gray-300">
+                        <li>지하 암시장에서 운영되는 불법 격투 도박장.</li>
+                        <li>범죄자 커뮤니티의 거점이자 막대한 검은 자본이 오가는 무법 지대.</li>
+                        <li>고급 정보를 우승 상품으로 얻을 수 있음.</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <section id="character" class="hidden animate-fade-in space-y-12">
+            <div class="flex flex-col max-w-2xl mx-auto gap-4 mt-2">
+                <button onclick="filterChar('all', this)" class="filter-custom-btn btn-all active w-full py-4 rounded-xl border border-gray-700 text-gray-300 font-bold transition-all shadow-xl">전체보기</button>
+                <div class="flex w-full gap-3">
+                    <button onclick="filterChar('prof', this)" class="filter-custom-btn btn-prof flex-1 py-4 rounded-xl border border-green-800 text-green-500 font-bold transition-all">교수진</button>
+                    <button onclick="filterChar('student', this)" class="filter-custom-btn btn-student flex-1 py-4 rounded-xl border border-yellow-700 text-yellow-500 font-bold transition-all">재학생</button>
+                    <button onclick="filterChar('villain', this)" class="filter-custom-btn btn-villain flex-1 py-4 rounded-xl border border-red-900 text-red-600 font-bold transition-all">이능 범죄자</button>
+                </div>
+            </div>
+
+            <div id="char-grid" class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-6">
+                <div class="col-span-full border-b border-gray-700 pb-2 char-header" data-category="prof"><h3 class="text-2xl font-bold text-green-500 pl-3 border-l-4 border-green-500">교수진</h3></div>
+                <div class="char-card prof aspect-[2/3] relative cursor-pointer group rounded-xl overflow-hidden bg-brand-800 border border-gray-700 shadow-lg" onclick="openProfile('리히트')"><img src="https://gagya.uk/ADM/스탠딩/리히트.png" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-500"><div class="absolute bottom-0 left-0 w-full p-4 bg-gradient-to-t from-black via-black/80 to-transparent"><h3 class="text-lg font-bold">리히트</h3><span class="text-xs font-bold text-red-500">A급</span></div></div>
+                <div class="char-card prof aspect-[2/3] relative cursor-pointer group rounded-xl overflow-hidden bg-brand-800 border border-gray-700 shadow-lg" onclick="openProfile('데런')"><img src="https://gagya.uk/ADM/스탠딩/데런.png" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-500"><div class="absolute bottom-0 left-0 w-full p-4 bg-gradient-to-t from-black via-black/80 to-transparent"><h3 class="text-lg font-bold">데런</h3><span class="text-xs font-bold text-red-500">A급</span></div></div>
+                <div class="char-card prof aspect-[2/3] relative cursor-pointer group rounded-xl overflow-hidden bg-brand-800 border border-gray-700 shadow-lg" onclick="openProfile('체스터')"><img src="https://gagya.uk/ADM/스탠딩/체스터.png" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-500"><div class="absolute bottom-0 left-0 w-full p-4 bg-gradient-to-t from-black via-black/80 to-transparent"><h3 class="text-lg font-bold">체스터</h3><span class="text-xs font-bold text-yellow-400">S급</span></div></div>
+                <div class="char-card prof aspect-[2/3] relative cursor-pointer group rounded-xl overflow-hidden bg-brand-800 border border-gray-700 shadow-lg" onclick="openProfile('앨리엇')"><img src="https://gagya.uk/ADM/스탠딩/앨리엇.png" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-500"><div class="absolute bottom-0 left-0 w-full p-4 bg-gradient-to-t from-black via-black/80 to-transparent"><h3 class="text-lg font-bold">앨리엇</h3><span class="text-xs font-bold text-red-500">A급</span></div></div>
+
+                <div class="col-span-full border-b border-gray-700 pb-2 mt-10 char-header" data-category="student"><h3 class="text-xl font-bold text-yellow-500 pl-3 border-l-4 border-yellow-500">재학생 - 1학년</h3></div>
+                <div class="char-card student aspect-[2/3] relative cursor-pointer group rounded-xl overflow-hidden bg-brand-800 border border-gray-700" onclick="openProfile('노아')"><img src="https://gagya.uk/ADM/스탠딩/노아.png" class="w-full h-full object-cover"><div class="absolute bottom-0 left-0 w-full p-4 bg-gradient-to-t from-black via-black/80 to-transparent"><h3 class="text-lg font-bold">노아</h3><span class="text-xs font-bold text-yellow-400">S급</span></div></div>
+                <div class="char-card student aspect-[2/3] relative cursor-pointer group rounded-xl overflow-hidden bg-brand-800 border border-gray-700" onclick="openProfile('시온')"><img src="https://gagya.uk/ADM/스탠딩/시온.png" class="w-full h-full object-cover"><div class="absolute bottom-0 left-0 w-full p-4 bg-gradient-to-t from-black via-black/80 to-transparent"><h3 class="text-lg font-bold">시온</h3><span class="text-xs font-bold text-blue-500">B급</span></div></div>
+
+                <div class="col-span-full border-b border-gray-700 pb-2 mt-10 char-header" data-category="student"><h3 class="text-xl font-bold text-yellow-500 pl-3 border-l-4 border-yellow-500">재학생 - 2학년</h3></div>
+                <div class="char-card student aspect-[2/3] relative cursor-pointer group rounded-xl overflow-hidden bg-brand-800 border border-gray-700" onclick="openProfile('빅터')"><img src="https://gagya.uk/ADM/스탠딩/빅터.png" class="w-full h-full object-cover"><div class="absolute bottom-0 left-0 w-full p-4 bg-gradient-to-t from-black via-black/80 to-transparent"><h3 class="text-lg font-bold">빅터</h3><span class="text-xs font-bold text-yellow-400">S급</span></div></div>
+                <div class="char-card student aspect-[2/3] relative cursor-pointer group rounded-xl overflow-hidden bg-brand-800 border border-gray-700" onclick="openProfile('레온')"><img src="https://gagya.uk/ADM/스탠딩/레온.png" class="w-full h-full object-cover"><div class="absolute bottom-0 left-0 w-full p-4 bg-gradient-to-t from-black via-black/80 to-transparent"><h3 class="text-lg font-bold">레온</h3><span class="text-xs font-bold text-blue-500">B급</span></div></div>
+
+                <div class="col-span-full border-b border-gray-700 pb-2 mt-10 char-header" data-category="student"><h3 class="text-xl font-bold text-yellow-500 pl-3 border-l-4 border-yellow-500">재학생 - 3학년</h3></div>
+                <div class="char-card student aspect-[2/3] relative cursor-pointer group rounded-xl overflow-hidden bg-brand-800 border border-gray-700" onclick="openProfile('제이스')"><img src="https://gagya.uk/ADM/스탠딩/제이스.png" class="w-full h-full object-cover"><div class="absolute bottom-0 left-0 w-full p-4 bg-gradient-to-t from-black via-black/80 to-transparent"><h3 class="text-lg font-bold">제이스</h3><span class="text-xs font-bold text-red-500">A급</span></div></div>
+                <div class="char-card student aspect-[2/3] relative cursor-pointer group rounded-xl overflow-hidden bg-brand-800 border border-gray-700" onclick="openProfile('휴고')"><img src="https://gagya.uk/ADM/스탠딩/휴고.png" class="w-full h-full object-cover"><div class="absolute bottom-0 left-0 w-full p-4 bg-gradient-to-t from-black via-black/80 to-transparent"><h3 class="text-lg font-bold">휴고</h3><span class="text-xs font-bold text-blue-500">B급</span></div></div>
+
+                <div class="col-span-full border-b border-gray-700 pb-2 mt-10 char-header" data-category="villain"><h3 class="text-2xl font-bold text-red-600 pl-3 border-l-4 border-red-600">이능 범죄자</h3></div>
+                <div class="char-card villain aspect-[2/3] relative cursor-pointer group rounded-xl overflow-hidden bg-gray-900 border border-red-950 shadow-lg" onclick="openProfile('아드리안')"><img src="https://gagya.uk/ADM/스탠딩/아드리안.png" class="w-full h-full object-cover"><div class="absolute bottom-0 left-0 w-full p-4 bg-gradient-to-t from-black via-black/80 to-transparent"><h3 class="text-lg font-bold">아드리안</h3><span class="text-xs font-bold text-yellow-400">S급</span></div></div>
+                <div class="char-card villain aspect-[2/3] relative cursor-pointer group rounded-xl overflow-hidden bg-gray-900 border border-red-950 shadow-lg" onclick="openProfile('바르가스')"><img src="https://gagya.uk/ADM/스탠딩/바르가스.png" class="w-full h-full object-cover"><div class="absolute bottom-0 left-0 w-full p-4 bg-gradient-to-t from-black via-black/80 to-transparent"><h3 class="text-lg font-bold">바르가스</h3><span class="text-xs font-bold text-red-500">A급</span></div></div>
+            </div>
+        </section>
+
+        <section id="location" class="hidden animate-fade-in space-y-12">
+            <div class="w-full mb-10 rounded-2xl overflow-hidden shadow-2xl border border-gray-800"><img src="https://gagya.uk/ADM/지도.png" alt="지도" class="w-full object-cover transition-transform duration-700 hover:scale-105"></div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-brand-800/40 p-8 rounded-2xl border border-gray-800 shadow-xl">
+                    <h3 class="text-xl font-bold text-white mb-6 border-b border-gray-700 pb-4">아카데미 내부</h3>
+                    <div class="space-y-6 text-sm text-gray-400">
+                        <div><strong class="text-brand-glow block mb-1">기숙사</strong><p>학생들의 일상 공간. 학년별로 나뉨</p></div>
+                        <div><strong class="text-brand-glow block mb-1">중앙도서관</strong><p>비밀스러운 정보 교환의 장. 지하에는 금서 보관.</p></div>
+                        <div><strong class="text-brand-glow block mb-1">대련장</strong><p>서로의 이능을 부딪치며 실력을 증명하고 실전에서의 서열을 확인하는 곳.</p></div>
+                        <div><strong class="text-brand-glow block mb-1">온실 식물원 & 뒷뜰</strong><p>희귀 약초가 자라는 공간. 남들의 눈을 피하기 좋은 은밀한 밀회의 장소.</p></div>
+                    </div>
+                </div>
+                <div class="bg-brand-800/40 p-8 rounded-2xl border border-gray-800 shadow-xl">
+                    <h3 class="text-xl font-bold text-blue-400 mb-6 border-b border-gray-700 pb-4">외부 지역</h3>
+                    <div class="space-y-6 text-sm text-gray-400">
+                        <div><strong class="text-blue-400 block mb-1">센트럴 스퀘어</strong><p>아카데미 근처 최대 번화가. 편의시설이 밀집한 휴식 및 데이트 장소.</p></div>
+                        <div><strong class="text-blue-400 block mb-1">네온 스트리트</strong><p>아카데미 뒷편의 유흥가. 화려한 네온사인 뒤 클럽과 유흥시설이 즐비함.</p></div>
+                        <div><strong class="text-blue-400 block mb-1">스카이 라운지</strong><p>S급 이능력자와 최상위 권력가들만 출입 가능한 극상의 전용 공간.</p></div>
+                    </div>
+                </div>
+                <div class="bg-brand-800/40 p-8 rounded-2xl border border-red-900/50 shadow-xl">
+                    <h3 class="text-xl font-bold text-red-500 mb-6 border-b border-gray-700 pb-4 uppercase">위험 구역</h3>
+                    <div class="space-y-6 text-sm text-gray-400">
+                        <div><strong class="text-red-400 block mb-1">제0격리구역</strong><p>괴수와 밀렵꾼이 출몰하는 고위험 실습 지대.</p></div>
+                        <div><strong class="text-red-400 block mb-1">폐건물 단지</strong><p>광신도와 해방단이 아지트로 삼는 버려진 무법 천지.</p></div>
+                        <div><strong class="text-red-400 block mb-1">지하 암시장 & 파이트 클럽</strong><p>범죄자들의 거래소이자 불법 도박 격투 경기가 열리는 중심지.</p></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="charModal" class="fixed inset-0 z-[100] hidden bg-black/90 flex items-center justify-center p-3 backdrop-blur-md transition-opacity duration-300 opacity-0">
+        <div class="bg-brand-900 rounded-2xl max-w-xl w-full overflow-hidden relative border border-gray-700 shadow-2xl transform transition-transform duration-300 scale-95">
+            <button onclick="closeModal()" class="absolute top-3 right-4 z-30 text-gray-400 hover:text-white text-3xl font-bold">&times;</button>
+            <div class="relative w-full aspect-[3/2] bg-black">
+                <div id="modalImgContainer" class="flex overflow-x-auto snap-x snap-mandatory hide-scrollbar h-full w-full scroll-smooth"></div>
+                <div id="modalDots" class="absolute bottom-4 w-full flex justify-center space-x-2.5 z-10 pointer-events-none"></div>
+            </div>
+            <div class="p-6 md:p-8 space-y-6 max-h-[45vh] overflow-y-auto hide-scrollbar relative">
+                <div class="flex justify-between items-start gap-4">
+                    <div class="flex-1"><h3 id="modalName" class="text-3xl font-black text-white uppercase tracking-tight"></h3><p id="modalPhrase" class="text-xl font-bold italic mt-2 opacity-90"></p></div>
+                    <img id="modalGroupIcon" src="" class="w-20 h-20 md:w-24 md:h-24 object-contain opacity-90 shrink-0 mt-1" alt="Group Icon">
+                </div>
+                <div class="flex flex-wrap items-center gap-2.5 text-sm md:text-base text-gray-400 font-medium border-t border-gray-800 pt-5">
+                    <span id="modalAge"></span> | <span id="modalRankText" class="font-bold text-lg"></span> - <img id="modalTypeIcon" src="" class="w-7 h-7 inline-block object-contain" alt="Type Icon"> | <span id="modalMBTI"></span> | <span id="modalDisposition"></span>
+                </div>
+                <div class="bg-brand-800/60 p-6 md:p-7 rounded-xl border border-gray-700 space-y-4">
+                    <p class="text-sm md:text-base text-gray-200"><span id="modalAbilityName" class="glow-ability"></span> : <span id="modalAbilityDesc"></span></p>
+                    <ul id="modalFactList" class="list-disc pl-5 space-y-2 text-sm text-gray-300 marker:text-brand-glow"></ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="fixed bottom-0 left-0 w-full p-5 bg-gradient-to-t from-black via-brand-900/50 to-transparent z-50 flex justify-center">
+        <button onclick="location.href='https://share.crack.wrtn.ai/6wavc7'" class="w-full md:w-1/2 py-4 bg-brand-accent hover:bg-indigo-400 text-white font-bold rounded-2xl shadow-[0_0_20px_rgba(99,102,241,0.4)] transition-all transform hover:scale-105 uppercase tracking-widest">렉타니아 아카데미 진입하기</button>
+    </div>
+
+    <script>
+        // 레온 facts의 따옴표 오타 수정 완료
+        const profileData = {
+            '리히트': { group: '아카데미', color: '#EF4444', age: '36세', rank: 'A급', mbti: 'INTJ', disposition: '질서 중립', type: '원소계', abilityName: '맹화', abilityDesc: '화염을 생성하고 조종.', phrase: '"이능이란 어떻게 쓰느냐가 관건이다."', facts: ['동방계 출신', '원칙주의 능력주의자.', '단순하지만 창의적이고 다채로운 응용.', '마음을 열면 헌신적인 편.'] },
+            '데런': { group: '아카데미', color: '#F97316', age: '36세', rank: 'A급', mbti: 'ISFJ', disposition: '질서 선', type: '강화계', abilityName: '철인', abilityDesc: '초인적인 내구와 괴력.', phrase: '"...너무 가까이 오지 말도록."', facts: ['우직하고 책임감이 강하다.', '작은 상대를 어려워하며 부술까 두려워한다.', '다소 노안이며 본인도 신경쓰고 있다고...'] },
+            '체스터': { group: '아카데미', color: '#9CA3AF', age: '43세', rank: 'S급', mbti: 'ENTP', disposition: '혼돈 중립', type: '조작계', abilityName: '감정 조종', abilityDesc: '상대의 감정과 정도를 조절.', phrase: '"에헤이~ 그렇게 화내면 아저씨 놀란다?"', facts: ['능력만으로는 C급 정도이나 본인의 엄청난 역량으로 S급까지 달성.', '기본 체술 또한 최상급.', '패션 센스가 다소 난해하다...'] },
+            '앨리엇': { group: '아카데미', color: '#16A34A', age: '31세', rank: 'A급', mbti: 'ENFJ', disposition: '중립 선', type: '소환계', abilityName: '드루이드', abilityDesc: '동식물과 희귀 환수들 소환.', phrase: '"자,자 할 수 있어! 교수님이 응원할게!"', facts: ['제자를 아끼는 신입 교수.', '동안인 편', '평등사상이며 악인에게 가차 없다.'] },
+            '노아': { group: '아카데미', color: '#854D0E', age: '20세', rank: 'S급', mbti: 'INTP', disposition: '혼돈 중립', type: '초월계', abilityName: '정지', abilityDesc: '대상의 움직임을 완전 정지.', phrase: '"...귀찮아. 알아서 해."', facts: ['단체 생활을 불호하는 천재.', '느긋하고 귀찮은게 많다.', '주변에 무심하지만 호감 상대는 챙김.'] },
+            '시온': { group: '아카데미', color: '#3B82F6', age: '20세', rank: 'B급', mbti: 'INFP', disposition: '참 중립', type: '원소계', abilityName: '수류', abilityDesc: '물을 생성하고 조종.', phrase: '"나, 나? 나 부른거야...?"', facts: ['동방계 출신', '티 안 내는 인정욕구.', '여성에 대한 공포심 보유(거절의 두려움).', '가문 무술과 이능의 조화.'] },
+            '빅터': { group: '아카데미', color: '#A855F7', age: '21세', rank: 'S급', mbti: 'ENTJ', disposition: '중립 악', type: '조작계', abilityName: '공간조작', abilityDesc: '일정 공간의 물리법칙 조작.', phrase: '"계집 주제에 콧대가 높군. 건방지긴."', facts: ['안하무인한 오만.함', '자신이 최강이라는 맹신.', '일반인 및 여성에 대한 차별의식 매우 심각.', '친구가 없으며 호의 표현도 서툴다...'] },
+            '레온': { group: '아카데미', color: '#0EA5E9', age: '21세', rank: 'B급', mbti: 'ESTP', disposition: '혼돈 선', type: '소환계', abilityName: '무기소환', abilityDesc: '무기를 소환. 화력에 따른 체력소모', phrase: '"으윽... 그런 건 어려운데... 그냥 한판 붙자!"', facts: ['호전적인 바보.', '연애경험이 없으며 순애보 성향.', '여성이 약하다는 인식.'] },
+            '제이스': { group: '아카데미', color: '#FACC15', age: '22세', rank: 'A급', mbti: 'ESTP', disposition: '중립 악', type: '원소계', abilityName: '전격', abilityDesc: '전류·전격 생성 및 섬세 컨트롤.', phrase: '"흐응, 귀엽네. 그것뿐이지만."', facts: ['최신기기와 게임 광.' , '여성 편력이 있으며 남성에겐 무심.', '여성을 순전히 재미용으로 생각.'] },
+            '휴고': { group: '아카데미', color: '#4B5563', age: '22세', rank: 'B급', mbti: 'ISTJ', disposition: '질서 중립', type: '강화계', abilityName: '메탈 아머', abilityDesc: '텅스텐으로 변형.', phrase: '"하... 정신 사납다고! 그만 좀 해!"', facts: ['현실적인 뒷수습 담.당', '어른스러운 편.', '여성은 피곤하다는 인식 보유.'] },
+            '아드리안': { group: '해방단', color: '#FFFFFF', age: '35세', rank: 'S급', mbti: 'INFJ', disposition: '질서 악', type: '초월계', abilityName: '카피', abilityDesc: '상대의 이능 복사 및 복수 사용.', phrase: '"아아, 점점 마음에 드는구나... 완벽해."', facts: ['해방단 보스.', '교주적인 카리스마.', '궤변과 압박에 능숙하다.'] },
+            '바르가스': { group: '파이트클럽', color: '#1E3A8A', age: '44세', rank: 'A급', mbti: 'ISTP', disposition: '참 중립', type: '강화계', abilityName: '환전', abilityDesc: '화폐 소멸을 통한 신체 강화.', phrase: '"여기선 성의는 말이 아니라 숫자로 표현된다."', facts: ['파이트클럽 관리자.', '암시장 태생.', '실질적 돈을 우선하는 수전노.'] }
+        };
+
+        const rankColors = { 'S급': '#FFD700', 'A급': '#EF4444', 'B급': '#3B82F6', 'C급': '#3B82F6', 'D급': '#1E3A8A', 'E급': '#1E3A8A', 'F급': '#8B4513' };
+
+        function switchTab(t) {
+            document.querySelectorAll('main > section').forEach(s => s.classList.add('hidden'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(t).classList.remove('hidden');
+            event.currentTarget.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function slide(id, d) {
+            const el = document.getElementById(id);
+            el.scrollBy({ left: el.clientWidth * 0.8 * d, behavior: 'smooth' });
+        }
+
+        function filterChar(cat, btn) {
+            document.querySelectorAll('.filter-custom-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.querySelectorAll('.char-header').forEach(h => h.style.display = (cat === 'all' || cat === h.dataset.category) ? 'block' : 'none');
+            document.querySelectorAll('.char-card').forEach(card => card.style.display = (cat === 'all' || card.classList.contains(cat)) ? 'block' : 'none');
+        }
+
+        function openProfile(n) {
+            const d = profileData[n]; if(!d) return;
+            const modal = document.getElementById('charModal');
+            const cont = document.getElementById('modalImgContainer');
+            const dots = document.getElementById('modalDots');
+            cont.innerHTML = ''; dots.innerHTML = ''; cont.scrollLeft = 0;
+            ['00', '11', '12'].forEach((code, idx) => {
+                const img = document.createElement('img');
+                img.src = `https://gagya.uk/ADM/소개이미지/${n}/${code}.png`;
+                img.className = 'w-full h-full object-cover shrink-0 snap-center';
+                cont.appendChild(img);
+                const dot = document.createElement('div');
+                dot.className = `w-2 h-2 rounded-full transition-all ${idx===0?'bg-white scale-125 shadow-white':'bg-gray-600'}`;
+                dots.appendChild(dot);
+            });
+            cont.onscroll = () => {
+                const idx = Math.round(cont.scrollLeft / cont.clientWidth);
+                Array.from(dots.children).forEach((dt, i) => dt.className = `w-2 h-2 rounded-full transition-all ${i===idx?'bg-white scale-125':'bg-gray-600'}`);
+            };
+            document.getElementById('modalName').innerText = n;
+            document.getElementById('modalPhrase').innerText = d.phrase;
+            document.getElementById('modalPhrase').style.color = d.color;
+            document.getElementById('modalGroupIcon').src = `https://gagya.uk/ADM/아이콘/${d.group}.png`;
+            document.getElementById('modalAge').innerText = d.age;
+            document.getElementById('modalRankText').innerText = d.rank;
+            document.getElementById('modalRankText').style.color = rankColors[d.rank];
+            document.getElementById('modalTypeIcon').src = `https://gagya.uk/ADM/아이콘/${d.type}.png`;
+            document.getElementById('modalMBTI').innerText = d.mbti;
+            document.getElementById('modalDisposition').innerText = d.disposition;
+            document.getElementById('modalAbilityName').innerText = d.abilityName;
+            document.getElementById('modalAbilityDesc').innerText = d.abilityDesc;
+            const fl = document.getElementById('modalFactList'); fl.innerHTML = '';
+            d.facts.forEach(f => { const li = document.createElement('li'); li.innerHTML = f; fl.appendChild(li); });
+            modal.classList.remove('hidden');
+            setTimeout(() => { modal.classList.add('opacity-100'); modal.firstElementChild.classList.add('scale-100'); }, 10);
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            const m = document.getElementById('charModal');
+            m.classList.remove('opacity-100'); m.firstElementChild.classList.remove('scale-100');
+            setTimeout(() => m.classList.add('hidden'), 300);
+            document.body.style.overflow = 'auto';
+        }
+        document.getElementById('charModal').addEventListener('click', e => { if(e.target === e.currentTarget) closeModal(); });
+    </script>
+</body>
+</html>
